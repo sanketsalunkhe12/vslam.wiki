@@ -1,7 +1,7 @@
-### Stereo calibration:
+## Stereo calibration:
 
 
-# Stereo rectification:
+## Stereo rectification:
 
 
-# Disparity map:
+## Disparity map:
