@@ -11,6 +11,15 @@ If want to perform calibration without kalibr follow the steps below:
 
 Stereo rectification is the process that transforms a pair of stereo images into a common coordinate system where the **epipolar line becomes parallel to the horizontal axis**. i.e. the Y-coordinate becomes the same for both images. It ensures that corresponding points in the left and right images lie on the same scanline. It also removes the vertical disparities.  
 
-The rectification is done using the cv::stereoRectify method. It gives the projection matrix which will be used for remapping the left and right image to become parallel epipolar geometry. 
+The rectification is done using the [cv::stereoRectify](https://docs.opencv.org/3.4/d9/d0c/group__calib3d.html#ga617b1685d4059c6040827800e72ad2b6:~:text=void%20cv%3A%3AstereoRectify)cv::stereoRectify method. It gives the projection matrix which will be used for remapping the left and right image to become parallel epipolar geometry. 
+
+Once we get a projection matrix that defines the transformation then we can create a mapping for stereo pair using the cv::initUndistortRectifyMap function. This mapping will help to transform each captured stereo image pair to convert into rectified image pair which will give better disparity. This conversion from a normal stereo image to rectified stereo image pair can be done using the cv::remap function with calculated mapping parameters.
 
 ## Disparity map:
+
+To estimate the depth of the image point, disparity plays an important role. It computes the pixel-wise differences in horizontal position between corresponding points in the left and right images. For calculating disparity we require rectified images which we calculated in the previous step. The block matching algorithm is used to find this correspondence and finally generate a disparity map for the complete image. OpenCV class [cv::StereoBM](https://docs.opencv.org/3.4/d9/dba/classcv_1_1StereoBM.html) and [cv::StereoSGBM](https://docs.opencv.org/3.4/d2/d85/classcv_1_1StereoSGBM.html) helps to find the disparity map.
+
+The list of parameters that affect the output disparity map given to these class objects are:
+1. num_disparity: It determines the number of disparity levels and affects the quality and accuracy of the generated disparity map. It defines the maximum disparity range that the algorithm will search for correspondences between the two images. A larger value for num_disparity expands the range of disparities that the algorithm will consider, allowing for more accurate disparity estimation and better depth perception but also increasing the computational complexity. 
+
+2. block_size: It determines the size of the matching block which refers to a small neighborhood of pixels in the left image that is compared with corresponding blocks in the right image. 
