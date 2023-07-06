@@ -3,7 +3,7 @@
 Stereo calibration is performed to estimate the intrinsic and extrinsic parameters of the stereo camera system. It gives the transformation between the right and left camera, which will be used in rectification. Currently [kalibr](https://github.com/ethz-asl/kalibr/wiki) package is used to find these calibration parameters. 
 
 If want to perform calibration without kalibr follow the steps below:
-1. Perform individual intrinsic calibration for both the cameras using [cv::calibrateCamera](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html#ga3207604e4b1a1758aa66acb6ed5aa65d:~:text=%5B1/2%5D-,double%20cv%3A%3AcalibrateCamera,-() method with a checkerboard.
+1. Perform individual intrinsic calibration for both the cameras using [cv::calibrateCamera](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html#ga3207604e4b1a1758aa66acb6ed5aa65d:~:text=%5B1/2%5D-,double%20cv%3A%3AcalibrateCamera,-()cv::calibrateCamera method with a checkerboard.
 2. Perform extrinsic calibration with fixed intrinsic parameters to find out the transformation using the cv::stereoCalibrate method with the cv::CALIB_FIX_INTRINSIC flag.
 
 
