@@ -1,4 +1,4 @@
-# Stereo calibration:
+### Stereo calibration:
 
 
 # Stereo rectification:
