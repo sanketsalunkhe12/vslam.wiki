@@ -3,7 +3,7 @@
 Stereo calibration is performed to estimate the intrinsic and extrinsic parameters of the stereo camera system. It gives the transformation between the right and left camera, which will be used in rectification. Currently [kalibr](https://github.com/ethz-asl/kalibr/wiki) package is used to find these calibration parameters. 
 
 If want to perform calibration without kalibr follow the steps below:
-1. Perform individual intrinsic calibration for both the cameras using cv::calibrateCamera method with a checkerboard.
+1. Perform individual intrinsic calibration for both the cameras using [cv::calibrateCamera](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html#ga3207604e4b1a1758aa66acb6ed5aa65d:~:text=%5B1/2%5D-,double%20cv%3A%3AcalibrateCamera,-() method with a checkerboard.
 2. Perform extrinsic calibration with fixed intrinsic parameters to find out the transformation using the cv::stereoCalibrate method with the cv::CALIB_FIX_INTRINSIC flag.
 
 
@@ -11,7 +11,7 @@ If want to perform calibration without kalibr follow the steps below:
 
 Stereo rectification is the process that transforms a pair of stereo images into a common coordinate system where the **epipolar line becomes parallel to the horizontal axis**. i.e. the Y-coordinate becomes the same for both images. It ensures that corresponding points in the left and right images lie on the same scanline. It also removes the vertical disparities.  
 
-The rectification is done using the [cv::stereoRectify](https://docs.opencv.org/3.4/d9/d0c/group__calib3d.html#ga617b1685d4059c6040827800e72ad2b6:~:text=void%20cv%3A%3AstereoRectify)cv::stereoRectify method. It gives the projection matrix which will be used for remapping the left and right image to become parallel epipolar geometry. 
+The rectification is done using the [cv::stereoRectify](https://docs.opencv.org/3.4/d9/d0c/group__calib3d.html#ga617b1685d4059c6040827800e72ad2b6:~:text=void%20cv%3A%3AstereoRectify) method. It gives the projection matrix which will be used for remapping the left and right image to become parallel epipolar geometry. 
 
 Once we get a projection matrix that defines the transformation then we can create a mapping for stereo pair using the cv::initUndistortRectifyMap function. This mapping will help to transform each captured stereo image pair to convert into rectified image pair which will give better disparity. This conversion from a normal stereo image to rectified stereo image pair can be done using the cv::remap function with calculated mapping parameters.
 
