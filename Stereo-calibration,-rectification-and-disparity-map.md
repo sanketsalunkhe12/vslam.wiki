@@ -28,4 +28,4 @@ The list of parameters that affect the output disparity map given to these class
 
 The other parameters are implemented using [visual_slam_param.yaml](https://github.com/sanketsalunkhe12/vslam/blob/main/config/visual_slam_param.yaml) file.
 
-The implementation of all these parts is done in stereo.cpp file. Check for more details.
+The implementation of all these parts is done in [stereo.cpp](https://github.com/sanketsalunkhe12/vslam/blob/main/src/stereo.cpp) file. Check for more details.
