@@ -5,12 +5,12 @@ Visual-Inertial SLAM is an implementation of Feature-based SLAM instead of Direc
 The list of some feature detectors algorithms are:
 1. Harris corner detector
 2. FAST (Feature from Accelerated Segment Test)
-**3. ORB (Oriented FAST and Rotated BRIEF)**
+3. **ORB (Oriented FAST and Rotated BRIEF)**
 
 The list of some feature descriptor algorithms are:
 1. SIFT Descriptor
 2. SURF Descriptor
-**3. ORB Descriptor**
+3. **ORB Descriptor**
 
 In this implementation, we use the ORB detector and ORB descriptor features. This is implemented in the [feature_detection.cpp](https://github.com/sanketsalunkhe12/vslam/blob/main/src/feature_detection.cpp) file.
 
